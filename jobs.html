@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Open positions</h1>
+{% for job in jobs %}
+<section class="box">
+  <h2>{{ job.title }}</h2>
+  <p>{{ job.department_name or 'Department not specified' }}</p>
+  <p class="text">{{ job.description }}</p>
+  <details>
+    <summary>Apply for this job</summary>
+    <form method="post" action="{{ url_for('apply_for_job', job_id=job.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Name <input name="candidate_name" maxlength="100" required></label>
+      <label>Email <input type="email" name="candidate_email" maxlength="120" required></label>
+      <label>Phone <input name="phone" maxlength="40"></label>
+      <label>Message <textarea name="message" maxlength="2000"></textarea></label>
+      <button type="submit">Submit application</button>
+    </form>
+  </details>
+</section>
+{% else %}
+<section class="box"><p>There are no open positions right now.</p></section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="admin-menu" aria-label="Admin menu">
+  <div class="admin-menu-title">Menu Bar</div>
+  <details class="admin-menu-group" data-topic="employees">
+    <summary data-topic="employees">1. Employee Management</summary>
+    <a class="admin-menu-subitem" data-topic="employees" href="{{ url_for('admin_submenu_page', submenu_key='add-new-employees') }}" target="_blank" rel="noopener">Add new employees</a>
+    <a class="admin-menu-subitem" data-topic="employees" href="{{ url_for('admin_submenu_page', submenu_key='edit-employee-details') }}" target="_blank" rel="noopener">Edit employee details</a>
+    <a class="admin-menu-subitem" data-topic="employees" href="{{ url_for('admin_submenu_page', submenu_key='delete-employee-records') }}" target="_blank" rel="noopener">Delete employee records</a>
+    <a class="admin-menu-subitem" data-topic="employees" href="{{ url_for('admin_submenu_page', submenu_key='view-all-employee-profile') }}" target="_blank" rel="noopener">View all employee profile</a>
+  </details>
+  <details class="admin-menu-group" data-topic="attendance">
+    <summary data-topic="attendance">2. Attendance Management</summary>
+    <a class="admin-menu-subitem" data-topic="attendance" href="{{ url_for('admin_submenu_page', submenu_key='view-daily-attendance') }}" target="_blank" rel="noopener">View daily attendance</a>
+    <a class="admin-menu-subitem" data-topic="attendance" href="{{ url_for('admin_submenu_page', submenu_key='track-check-in-check-out') }}" target="_blank" rel="noopener">Track check-in / check-out</a>
+    <a class="admin-menu-subitem" data-topic="attendance" href="{{ url_for('admin_submenu_page', submenu_key='view-absent-employees') }}" target="_blank" rel="noopener">View absent employees</a>
+    <a class="admin-menu-subitem" data-topic="attendance" href="{{ url_for('admin_submenu_page', submenu_key='manage-attendance-correction') }}" target="_blank" rel="noopener">Manage attendance correction</a>
+  </details>
+  <details class="admin-menu-group" data-topic="recruitment">
+    <summary data-topic="recruitment">3. Recruitment Management</summary>
+    <a class="admin-menu-subitem" data-topic="recruitment" href="{{ url_for('admin_submenu_page', submenu_key='post-new-jobs') }}" target="_blank" rel="noopener">Post new jobs</a>
+    <a class="admin-menu-subitem" data-topic="recruitment" href="{{ url_for('admin_submenu_page', submenu_key='view-job-applications') }}" target="_blank" rel="noopener">View job applications</a>
+    <a class="admin-menu-subitem" data-topic="recruitment" href="{{ url_for('admin_submenu_page', submenu_key='shortlist-candidates') }}" target="_blank" rel="noopener">Shortlist candidates</a>
+    <a class="admin-menu-subitem" data-topic="recruitment" href="{{ url_for('admin_submenu_page', submenu_key='schedule-interviews') }}" target="_blank" rel="noopener">Schedule interviews</a>
+  </details>
+  <details class="admin-menu-group" data-topic="leave">
+    <summary data-topic="leave">4. Leave Management</summary>
+    <a class="admin-menu-subitem" data-topic="leave" href="{{ url_for('admin_submenu_page', submenu_key='view-leave-requests') }}" target="_blank" rel="noopener">View leave requests</a>
+    <a class="admin-menu-subitem" data-topic="leave" href="{{ url_for('admin_submenu_page', submenu_key='approve-reject-leave') }}" target="_blank" rel="noopener">Approve / reject leave</a>
+    <a class="admin-menu-subitem" data-topic="leave" href="{{ url_for('admin_submenu_page', submenu_key='check-leave-balance') }}" target="_blank" rel="noopener">Check leave balance</a>
+    <a class="admin-menu-subitem" data-topic="leave" href="{{ url_for('admin_submenu_page', submenu_key='manage-holidays') }}" target="_blank" rel="noopener">Manage holidays</a>
+  </details>
+  <details class="admin-menu-group" data-topic="salary">
+    <summary data-topic="salary">5. Salary Management</summary>
+    <a class="admin-menu-subitem" data-topic="salary" href="{{ url_for('admin_submenu_page', submenu_key='manage-employee-salary') }}" target="_blank" rel="noopener">Manage employee salary</a>
+    <a class="admin-menu-subitem" data-topic="salary" href="{{ url_for('admin_submenu_page', submenu_key='generate-salary-slips') }}" target="_blank" rel="noopener">Generate salary slips</a>
+    <a class="admin-menu-subitem" data-topic="salary" href="{{ url_for('admin_submenu_page', submenu_key='view-salary-reports') }}" target="_blank" rel="noopener">View salary reports</a>
+    <a class="admin-menu-subitem" data-topic="salary" href="{{ url_for('admin_submenu_page', submenu_key='manage-bonuses-deductions') }}" target="_blank" rel="noopener">Manage bonuses and deductions</a>
+  </details>
+  <details class="admin-menu-group" data-topic="performance">
+    <summary data-topic="performance">6. Performance Management</summary>
+    <a class="admin-menu-subitem" data-topic="performance" href="{{ url_for('admin_submenu_page', submenu_key='track-employee-performance') }}" target="_blank" rel="noopener">Track employee performance</a>
+    <a class="admin-menu-subitem" data-topic="performance" href="{{ url_for('admin_submenu_page', submenu_key='view-work-progress') }}" target="_blank" rel="noopener">View work progress</a>
+    <a class="admin-menu-subitem" data-topic="performance" href="{{ url_for('admin_submenu_page', submenu_key='give-performance-ratings') }}" target="_blank" rel="noopener">Give performance ratings</a>
+    <a class="admin-menu-subitem" data-topic="performance" href="{{ url_for('admin_submenu_page', submenu_key='manage-employee-tar') }}" target="_blank" rel="noopener">Manage employee tar</a>
+  </details>
+  <details class="admin-menu-group" data-topic="reports">
+    <summary data-topic="reports">7. Reports &amp; Analytics</summary>
+    <a class="admin-menu-subitem" data-topic="reports" href="{{ url_for('admin_submenu_page', submenu_key='employee-reports') }}" target="_blank" rel="noopener">Employee reports</a>
+    <a class="admin-menu-subitem" data-topic="reports" href="{{ url_for('admin_submenu_page', submenu_key='attendance-reports') }}" target="_blank" rel="noopener">Attendance reports</a>
+    <a class="admin-menu-subitem" data-topic="reports" href="{{ url_for('admin_submenu_page', submenu_key='salary-reports') }}" target="_blank" rel="noopener">Salary reports</a>
+    <a class="admin-menu-subitem" data-topic="reports" href="{{ url_for('admin_submenu_page', submenu_key='recruitment-reports') }}" target="_blank" rel="noopener">Recruitment reports</a>
+  </details>
+  <details class="admin-menu-group" data-topic="departments">
+    <summary data-topic="departments">8. Department Management</summary>
+    <a class="admin-menu-subitem" data-topic="departments" href="{{ url_for('admin_submenu_page', submenu_key='create-departments') }}" target="_blank" rel="noopener">Create departments</a>
+    <a class="admin-menu-subitem" data-topic="departments" href="{{ url_for('admin_submenu_page', submenu_key='assign-department-heads') }}" target="_blank" rel="noopener">Assign department heads</a>
+    <a class="admin-menu-subitem" data-topic="departments" href="{{ url_for('admin_submenu_page', submenu_key='manage-employee-positions') }}" target="_blank" rel="noopener">Manage employee positions</a>
+    <a class="admin-menu-subitem" data-topic="departments" href="{{ url_for('admin_submenu_page', submenu_key='assign-team-members') }}" target="_blank" rel="noopener">Assign team members</a>
+  </details>
+  <details class="admin-menu-group" data-topic="roles">
+    <summary data-topic="roles">9. User &amp; Role Management</summary>
+    <a class="admin-menu-subitem" data-topic="roles" href="{{ url_for('admin_submenu_page', submenu_key='create-hr-manager-accounts') }}" target="_blank" rel="noopener">Create HR / Manager accounts</a>
+    <a class="admin-menu-subitem" data-topic="roles" href="{{ url_for('admin_submenu_page', submenu_key='assign-login-credentials') }}" target="_blank" rel="noopener">Assign login credentials</a>
+    <a class="admin-menu-subitem" data-topic="roles" href="{{ url_for('admin_submenu_page', submenu_key='give-access-permissions') }}" target="_blank" rel="noopener">Give access permissions</a>
+    <a class="admin-menu-subitem" data-topic="roles" href="{{ url_for('admin_submenu_page', submenu_key='block-deactivate-accounts') }}" target="_blank" rel="noopener">Block or deactivate accounts</a>
+  </details>
+  <details class="admin-menu-group" data-topic="settings">
+    <summary data-topic="settings">10. System Settings &amp; Notifications</summary>
+    <a class="admin-menu-subitem" data-topic="settings" href="{{ url_for('admin_submenu_page', submenu_key='update-company-details') }}" target="_blank" rel="noopener">Update company details</a>
+    <a class="admin-menu-subitem" data-topic="settings" href="{{ url_for('admin_submenu_page', submenu_key='send-company-announcements') }}" target="_blank" rel="noopener">Send company announcements</a>
+    <a class="admin-menu-subitem" data-topic="settings" href="{{ url_for('admin_submenu_page', submenu_key='manage-notifications') }}" target="_blank" rel="noopener">Manage notifications</a>
+    <a class="admin-menu-subitem" data-topic="settings" href="{{ url_for('admin_submenu_page', submenu_key='view-system-activity-logs') }}" target="_blank" rel="noopener">View system activity logs</a>
+  </details>
+</nav>
+<h1>Admin dashboard</h1>
+<section class="box" id="admin-topic-details" aria-live="polite" tabindex="-1">
+  <h2 id="admin-topic-title">Management details</h2>
+  <p id="admin-topic-status">Select a numbered menu topic to view its points and working controls here.</p>
+  <div id="admin-topic-content"></div>
+</section>
+
+<section class="box" id="create-account">
+  <h2>Create an employee or Student account</h2>
+  <p>The user will be asked to change this temporary password at first login.</p>
+  <form method="post" action="{{ url_for('add_user') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Name <input name="name" maxlength="80" required></label>
+    <label>Email ID <input type="email" name="email" maxlength="120" required></label>
+    <label>Role
+      <select name="role" required>
+        <option value="staff">Staff</option>
+        <option value="student">Student</option>
+        <option value="hr">HR</option>
+        <option value="manager">Manager</option>
+      </select>
+    </label>
+    <label>Position <input name="position" maxlength="100"></label>
+    <label>Department
+      <select name="department_id">
+        <option value="">Unassigned</option>
+        {% for department in departments %}
+        <option value="{{ department.id }}">{{ department.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Temporary password
+      <input type="password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+    </label>
+    <button type="submit">Create account</button>
+  </form>
+</section>
+
+<section class="box" id="approvals">
+  <h2>Pending approvals</h2>
+  {% for user in waiting %}
+  <article class="employee-profile">
+    <p><strong>{{ user.name }}</strong> ({{ user.email }}) — {{ user.role }}</p>
+    <div class="row">
+      <form method="post" action="{{ url_for('user_action', user_id=user.id, action='approve') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Approve</button>
+      </form>
+      <form method="post" action="{{ url_for('user_action', user_id=user.id, action='delete') }}"
+            data-confirm="Delete this account?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="danger" type="submit">Delete</button>
+      </form>
+    </div>
+  </article>
+  {% else %}
+  <p>No accounts are waiting for approval.</p>
+  {% endfor %}
+</section>
+
+<section class="box" id="accounts">
+  <h2>Employee and Student accounts</h2>
+  {% for user in users %}
+  <article class="employee-profile">
+    <p><strong>{{ user.name }}</strong> — {{ user.role|title }} — {{ user.email }} —
+      {{ 'Deactivated' if user.deactivated else 'Active' }}</p>
+    <details>
+      <summary>Edit employee details</summary>
+      <form method="post" action="{{ url_for('edit_user', user_id=user.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Name <input name="name" maxlength="80" value="{{ user.name }}" required></label>
+        <label>Email ID <input type="email" name="email" maxlength="120" value="{{ user.email }}" required></label>
+        <label>Role
+          <select name="role" required>
+            {% for role in ('staff', 'student', 'hr', 'manager') %}
+            <option value="{{ role }}" {{ 'selected' if user.role == role }}>{{ role|title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Position <input name="position" maxlength="100" value="{{ user.position or '' }}"></label>
+        <label>Department
+          <select name="department_id">
+            <option value="">Unassigned</option>
+            {% for department in departments %}
+            <option value="{{ department.id }}" {{ 'selected' if user.department_id == department.id }}>{{ department.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit">Save details</button>
+      </form>
+    </details>
+    <details>
+      <summary>Reset password</summary>
+      <form method="post" action="{{ url_for('user_action', user_id=user.id, action='password') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Temporary password
+          <input type="password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+        </label>
+        <button type="submit">Reset password</button>
+      </form>
+      <p>The user must change the password at their next login.</p>
+    </details>
+    <form class="below" method="post"
+          action="{{ url_for('user_action', user_id=user.id, action='delete') }}"
+          data-confirm="Delete this account and its related submissions?">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="danger" type="submit">Delete account</button>
+    </form>
+    <form class="below" method="post"
+          action="{{ url_for('user_action', user_id=user.id, action='activate' if user.deactivated else 'deactivate') }}"
+          data-confirm="{{ 'Activate this account?' if user.deactivated else 'Deactivate this account and revoke active sessions?' }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="{{ 'light' if user.deactivated else 'danger' }}" type="submit">
+        {{ 'Activate account' if user.deactivated else 'Block / deactivate account' }}
+      </button>
+    </form>
+  </article>
+  {% else %}
+  <p>No Staff or Student accounts have been added.</p>
+  {% endfor %}
+</section>
+
+<section class="box" id="departments">
+  <h2>Department Management</h2>
+  <form method="post" action="{{ url_for('add_department') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Department name <input name="name" maxlength="100" required></label>
+    <label>Description <textarea name="description" maxlength="500"></textarea></label>
+    <button type="submit">Create department</button>
+  </form>
+  {% for department in departments %}
+  <article class="employee-profile">
+    <form method="post" action="{{ url_for('edit_department', department_id=department.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Name <input name="name" maxlength="100" value="{{ department.name }}" required></label>
+      <label>Description <textarea name="description" maxlength="500">{{ department.description }}</textarea></label>
+      <label>Department head
+        <select name="head_user_id">
+          <option value="">None</option>
+          {% for employee in employees %}
+          <option value="{{ employee.id }}" {{ 'selected' if department.head_user_id == employee.id }}>
+            {{ employee.name }} ({{ employee.role|title }})
+          </option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Save department</button>
+    </form>
+    <form class="below" method="post"
+          action="{{ url_for('delete_department', department_id=department.id) }}"
+          data-confirm="Delete this department? Employees will become unassigned.">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="danger" type="submit">Delete department</button>
+    </form>
+  </article>
+  {% else %}
+  <p>No departments created.</p>
+  {% endfor %}
+</section>
+
+<section class="box" id="reports">
+  <h2>Task and submission reports</h2>
+  {% for report in reports %}
+  <article class="employee-profile">
+    <h3>{{ report.task.title }}</h3>
+    <p>Assigned by {{ report.task.staff_name }} · Due {{ report.task.due|when }}</p>
+    <p>{{ report.done }} submitted · {{ report.overdue }} overdue</p>
+    {% if report.rows %}
+    <div class="table">
+      <table>
+        <thead><tr><th>Student</th><th>Status</th><th>Submission</th></tr></thead>
+        <tbody>
+          {% for row in report.rows %}
+          <tr>
+            <td>{{ row.student.name }}</td>
+            <td><span class="status {{ row.status }}">{{ row.status }}</span></td>
+            <td>
+              {% if row.sub %}
+              <a href="{{ url_for('download', submission_id=row.sub.id) }}">{{ row.sub.file_name }}</a>
+              <br><small>{{ row.sub.submitted_at|when }}</small>
+              {% else %}—{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p>No approved students are assigned to this task.</p>
+    {% endif %}
+  </article>
+  {% else %}
+  <p>No tasks have been created.</p>
+  {% endfor %}
+</section>
+
+<section class="box" id="security-log">
+  <h2>Recent security activity</h2>
+  {% if logs %}
+  <div class="table">
+    <table>
+      <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th><th>IP address</th></tr></thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.at }}</td>
+          <td>{{ log.who }}</td>
+          <td>{{ log.action }}</td>
+          <td>{{ log.detail }}</td>
+          <td>{{ log.ip }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No activity recorded yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

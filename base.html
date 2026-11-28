@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Employment Management System{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <strong>Employment Management System</strong>
+    {% if g.user %}
+      <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('jobs_page') }}">Open jobs</a>
+        <a href="{{ url_for('change_password') }}">Account</a>
+        {% if g.user.effective_role in ('hr', 'manager', 'staff') %}
+        <a href="{{ url_for('employee_page') }}">Employee self-service</a>
+        {% endif %}
+        {% if g.user.effective_role in ('admin', 'hr') %}
+        <a href="{{ url_for('hr_page') }}">HR management</a>
+        {% elif g.user.effective_role == 'manager' %}
+        <a href="{{ url_for('manager_page') }}">HR management</a>
+        {% endif %}
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="light" type="submit">Logout</button>
+        </form>
+      </nav>
+    {% else %}
+      <nav><a href="{{ url_for('jobs_page') }}">Open jobs</a></nav>
+    {% endif %}
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}<div class="flash" role="alert">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

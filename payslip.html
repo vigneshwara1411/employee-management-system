@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="box">
+  <h1>Salary slip — {{ record.pay_period }}</h1>
+  <p>{{ record.name }} · {{ record.email }}</p>
+  <div class="table"><table>
+    <tbody>
+      <tr><th>Base salary</th><td>{{ '%.2f'|format(record.base_cents / 100) }}</td></tr>
+      <tr><th>Bonus</th><td>{{ '%.2f'|format(record.bonus_cents / 100) }}</td></tr>
+      <tr><th>Manual deductions</th><td>{{ '%.2f'|format(record.deduction_cents / 100) }}</td></tr>
+      <tr><th>Net pay</th><td>{{ '%.2f'|format((record.base_cents + record.bonus_cents - record.deduction_cents) / 100) }}</td></tr>
+    </tbody>
+  </table></div>
+  {% if record.notes %}<p>{{ record.notes }}</p>{% endif %}
+  <a href="{{ url_for('employee_page') }}">Back to employee self-service</a>
+</section>
+{% endblock %}

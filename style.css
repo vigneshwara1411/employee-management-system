@@ -1,0 +1,111 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, "Noto Sans Tamil", sans-serif; background: #f2f4f8; color: #172033; line-height: 1.5; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 20px; background: #2748b8; color: white; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+nav a { color: white; }
+nav form { margin: 0; }
+main { max-width: 900px; margin: auto; padding: 20px 16px; }
+.box { background: white; padding: 20px; margin-bottom: 16px; border-radius: 10px; box-shadow: 0 1px 6px #0002; }
+.small { max-width: 420px; margin-inline: auto; }
+.flash { background: #fff0c7; border: 1px solid #e0b23c; padding: 10px 14px; border-radius: 8px; }
+
+.tabs { display: flex; }
+.tab { flex: 1; text-align: center; padding: 10px; background: #e4e8f3; color: #172033; text-decoration: none; }
+.tab.active { background: #2748b8; color: white; }
+
+.admin-main { max-width: 1180px; }
+.admin-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; }
+.admin-content { grid-column: 2; grid-row: 1; min-width: 0; }
+.admin-menu { position: fixed; top: 110px; left: max(16px, calc((100vw - 1180px) / 2)); z-index: 10; width: 220px; max-height: calc(100vh - 130px); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 5px; padding: 10px; background: #2748b8; border-radius: 8px; box-shadow: 0 2px 8px #0002; }
+.admin-menu a { padding: 8px 10px; border-radius: 6px; color: white; text-decoration: none; }
+.admin-menu a::before { content: "\2022"; display: inline-block; margin-right: 10px; }
+.admin-menu a.admin-menu-subitem { padding-left: 26px; font-size: .92rem; }
+.admin-menu a.admin-menu-subitem::before { content: "\2022"; }
+.admin-menu a:hover, .admin-menu a:focus { background: #1d378f; color: white; transform: translateX(4px); }
+.admin-menu a { transition: background-color .18s ease, transform .18s ease; }
+.admin-menu-title, .admin-menu:not(:has(.admin-menu-title))::before { display: block; padding: 8px 10px 12px; border-bottom: 1px solid #ffffff66; margin-bottom: 4px; color: white; font-size: 1.1rem; font-weight: 700; }
+.admin-menu-section-title { padding: 4px 10px; margin-bottom: 4px; color: white; font-size: .95rem; font-weight: 700; }
+.admin-menu:not(:has(.admin-menu-title))::before { content: "Menu Bar\A 1. Employee Management"; white-space: pre-line; }
+.admin-menu ~ .box { margin-left: 244px; }
+main:has(> .admin-menu) { max-width: 1180px; }
+main:has(> .admin-menu) > h1 { margin-left: 244px; }
+.admin-menu-group { min-width: 0; }
+.admin-menu-group summary { margin: 0; padding: 6px 8px; border-radius: 5px; color: white; font-size: .88rem; font-weight: 700; }
+.admin-menu-group summary:hover, .admin-menu-group summary:focus { background: #1d378f; }
+.admin-menu-group a.admin-menu-subitem { display: block; padding: 4px 5px 4px 20px; font-size: .8rem; line-height: 1.25; }
+#admin-topic-details { scroll-margin-top: 88px; }
+.admin-topic-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; padding: 0; list-style: none; }
+.admin-topic-points li { padding: 9px 12px; background: #eef1fa; border-radius: 6px; }
+
+main:has(.module-page) { max-width: 1180px; }
+.module-page { max-width: 1120px; margin: 0 auto; }
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; color: #536078; font-size: .92rem; }
+.breadcrumbs a { color: #2748b8; }
+.module-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 10px; }
+.module-heading h1 { margin: 0; }
+.eyebrow { margin: 0 0 4px; color: #536078; font-size: .9rem; font-weight: 700; }
+.module-description { margin: 0 0 18px; color: #536078; }
+.button-link { display: inline-block; padding: 9px 16px; border-radius: 6px; background: #2748b8; color: white; text-decoration: none; font-weight: 700; }
+.button-link:hover, .button-link:focus { background: #1d378f; color: white; }
+.secondary-link { background: white; color: #2748b8; border: 1px solid #2748b8; }
+.secondary-link:hover, .secondary-link:focus { background: #eef1fa; color: #1d378f; }
+.module-search { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(200px, 2fr) auto; align-items: end; gap: 12px; margin: 0 0 16px; padding: 14px; background: white; border-radius: 8px; box-shadow: 0 1px 5px #0001; }
+.module-search label { margin: 0; }
+.count { display: inline-block; padding: 2px 9px; border-radius: 20px; background: #eef1fa; color: #2748b8; font-size: .8rem; vertical-align: middle; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 12px 0 20px; }
+.pagination a { padding: 6px 12px; border: 1px solid #ccd; border-radius: 5px; background: white; color: #2748b8; text-decoration: none; }
+.status.Active { background: #dcf3e6; color: #12683f; }
+.status.Inactive, .status.Rejected { background: #fde2e0; color: #a8231f; }
+.report-heading { justify-content: space-between; }
+.employee-lookup { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #dde; }
+.employee-lookup label { flex: 1; min-width: 220px; margin: 0; }
+.employee-profile form { max-width: 720px; }
+.module-page .table form { min-width: 210px; }
+
+@media (max-width: 760px) {
+  .admin-layout { grid-template-columns: minmax(0, 1fr); }
+  .admin-content { grid-column: 1; grid-row: 2; }
+  .admin-menu { position: static; grid-column: 1; grid-row: 1; width: auto; max-height: none; overflow: visible; flex-direction: column; flex-wrap: nowrap; }
+  .admin-menu ~ .box { margin-left: 0; }
+  main:has(> .admin-menu) > h1 { margin-left: 0; }
+  .module-search { grid-template-columns: minmax(0, 1fr); }
+  .module-heading { align-items: flex-start; }
+}
+
+@media (max-height: 500px) and (min-width: 761px) {
+  .admin-menu { gap: 5px; padding: 9px; }
+  .admin-menu a { padding: 2px 6px; font-size: 13px; line-height: 1.15; }
+  .admin-menu-title, .admin-menu:not(:has(.admin-menu-title))::before { padding: 4px 6px 6px; margin-bottom: 2px; font-size: .9rem; line-height: 1.2; }
+  .admin-menu:not(:has(.admin-menu-title))::before { white-space: pre; }
+  .admin-menu-section-title { padding: 2px 6px; margin-bottom: 4px; font-size: .8rem; }
+}
+
+label { display: block; margin-bottom: 10px; }
+label.inline { display: inline-block; margin-right: 14px; }
+input:not([type=radio]):not([type=checkbox]), select, textarea {
+  display: block; width: 100%; margin: 4px 0; padding: 10px; border: 1px solid #ccd; border-radius: 6px; font: inherit;
+}
+fieldset { border: 1px solid #ccd; border-radius: 6px; margin: 0 0 14px; max-height: 200px; overflow: auto; }
+button { padding: 9px 18px; border: 0; border-radius: 6px; background: #2748b8; color: white; cursor: pointer; font: inherit; }
+button:disabled { opacity: .7; cursor: wait; }
+button[aria-busy="true"]::after { content: " ..."; }
+button.danger { background: #b3261e; }
+button.light { background: white; color: #2748b8; border: 1px solid #2748b8; }
+.below { margin-top: 10px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.row span { flex: 1; overflow-wrap: anywhere; }
+summary { cursor: pointer; color: #2748b8; margin-bottom: 8px; }
+.employee-profile { padding: 12px 0; border-bottom: 1px solid #dde; }
+.employee-edit { margin-top: 12px; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+h3, a { overflow-wrap: anywhere; }
+.key { font-family: monospace; font-size: 18px; letter-spacing: 2px; background: #eef1fa; padding: 10px; overflow-wrap: anywhere; }
+
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px; border-bottom: 1px solid #dde; text-align: left; vertical-align: top; }
+
+.status { padding: 3px 10px; border-radius: 20px; font-size: 13px; white-space: nowrap; }
+.Completed { background: #dcf3e6; color: #12683f; }
+.Pending { background: #fff0c7; color: #805500; }
+.Overdue, .Late { background: #fde2e0; color: #a8231f; }

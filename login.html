@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="box small">
+  <div class="tabs">
+    {% for value, label in [('admin', 'Admin'), ('staff', 'Staff'), ('student', 'Students')] %}
+    <a href="/login?role={{ value }}" class="tab {{ 'active' if role == value }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  <h2>{{ 'Students' if role == 'student' else role|title }} Login</h2>
+  <form method="post" action="/login" autocomplete="on" name="login">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="role" value="{{ role }}">
+    <label>Email ID <input id="login-email" type="email" name="email" maxlength="120" autocomplete="username" required></label>
+    <label>Password <input id="login-password" type="password" name="password" maxlength="128" autocomplete="current-password" required></label>
+    <button type="submit" name="login" value="1">Login</button>
+  </form>
+</section>
+{% endblock %}

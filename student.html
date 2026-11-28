@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="box">
+  <h1>Student Tasks</h1>
+  <p>Pending: {{ counts.Pending }} | Overdue: {{ counts.Overdue }} | Completed: {{ counts.Completed }}</p>
+  {% for item in items %}
+  <article>
+    <h2>{{ item.task.title }}</h2>
+    <p>{{ item.task.description }}</p>
+    <p>Status: <span class="status {{ item.status }}">{{ item.status }}</span> | Due: {{ item.task.due }}</p>
+    {% if not item.sub %}
+    <form method="post" action="{{ url_for('upload', task_id=item.task.id) }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="file" name="file" accept="{{ accept }}" required>
+      <button type="submit">Upload</button>
+    </form>
+    {% endif %}
+  </article>
+  {% else %}<p>No tasks assigned.</p>{% endfor %}
+</section>
+{% endblock %}

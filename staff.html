@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="box">
+  <h1>Staff</h1>
+  <h2>Create task</h2>
+  <form method="post" action="{{ url_for('create_task') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Title <input name="title" maxlength="120" required></label>
+    <label>Description <textarea name="description" maxlength="2000" required></textarea></label>
+    <label>Due <input type="datetime-local" name="due" required></label>
+    <label><input type="checkbox" name="for_all" value="1"> Assign to all approved students</label>
+    <button type="submit">Create</button>
+  </form>
+  <h2>Tasks</h2>
+  {% for report in reports %}
+  <h3>{{ report.task.title }}</h3>
+  {% for row in report.rows %}<p>{{ row.student.name }}: {{ row.status }}</p>{% endfor %}
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Employee self-service</h1>
+
+<section class="box" id="attendance">
+  <h2>Attendance</h2>
+  <p>Today: {{ today }} · Check-in: {{ attendance.check_in if attendance else 'Not recorded' }} ·
+     Check-out: {{ attendance.check_out if attendance and attendance.check_out else 'Not recorded' }}</p>
+  <div class="row">
+    <form method="post" action="{{ url_for('employee_attendance') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button name="action" value="in" type="submit">Check in</button>
+    </form>
+    <form method="post" action="{{ url_for('employee_attendance') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="light" name="action" value="out" type="submit">Check out</button>
+    </form>
+  </div>
+  <div class="table"><table>
+    <thead><tr><th>Date</th><th>In</th><th>Out</th><th>Correction note</th></tr></thead>
+    <tbody>{% for record in attendance_history %}
+      <tr><td>{{ record.work_date }}</td><td>{{ record.check_in or '—' }}</td>
+        <td>{{ record.check_out or '—' }}</td><td>{{ record.correction_note or '—' }}</td></tr>
+    {% else %}<tr><td colspan="4">No attendance recorded.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<section class="box" id="leave">
+  <h2>Leave</h2>
+  <p>Available balance for {{ year }}: {{ leave_balance.available_days if leave_balance else 0 }} days</p>
+  <form method="post" action="{{ url_for('employee_leave_request') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>From <input type="date" name="start_date" required></label>
+    <label>To <input type="date" name="end_date" required></label>
+    <label>Reason <textarea name="reason" maxlength="500" required></textarea></label>
+    <button type="submit">Request leave</button>
+  </form>
+  {% for leave in leave_requests %}
+  <article class="employee-profile">
+    <strong>{{ leave.start_date }} to {{ leave.end_date }} — {{ leave.status|title }}</strong>
+    <p>{{ leave.reason }}{% if leave.decision_note %}<br>{{ leave.decision_note }}{% endif %}</p>
+  </article>
+  {% else %}<p>No leave requests.</p>{% endfor %}
+</section>
+
+<section class="box" id="performance">
+  <h2>Performance targets</h2>
+  {% for target in performance %}
+  <article class="employee-profile">
+    <strong>{{ target.title }}</strong>
+    <p>{{ target.description }} · Due {{ target.due_date or 'not set' }} ·
+      {% if target.rating %}Rating {{ target.rating }}/5{% else %}Not yet rated{% endif %}</p>
+    {% if target.review_note %}<p>{{ target.review_note }}</p>{% endif %}
+    <form method="post" action="{{ url_for('employee_performance_progress', target_id=target.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Progress % <input type="number" name="progress" min="0" max="100" value="{{ target.progress }}" required></label>
+      <button type="submit">Update progress</button>
+    </form>
+  </article>
+  {% else %}<p>No targets assigned.</p>{% endfor %}
+</section>
+
+<section class="box" id="salary">
+  <h2>Salary slips</h2>
+  <div class="table"><table>
+    <thead><tr><th>Period</th><th>Net amount</th><th>Slip</th></tr></thead>
+    <tbody>{% for record in salaries %}
+      <tr><td>{{ record.pay_period }}</td>
+        <td>{{ '%.2f'|format((record.base_cents + record.bonus_cents - record.deduction_cents) / 100) }}</td>
+        <td><a href="{{ url_for('payslip', record_id=record.id) }}">View payslip</a></td></tr>
+    {% else %}<tr><td colspan="3">No salary slips available.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<section class="box" id="notifications">
+  <h2>Notifications</h2>
+  {% for notification in notifications %}
+  <article class="employee-profile">
+    <strong>{{ notification.title }}</strong>
+    <small>{{ notification.created_at }}{% if notification.read_at %} · Read{% else %} · Unread{% endif %}</small>
+    <p>{{ notification.body }}</p>
+    {% if not notification.read_at %}
+    <form method="post" action="{{ url_for('mark_notification_read', notification_id=notification.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Mark as read</button>
+    </form>
+    {% endif %}
+  </article>
+  {% else %}<p>No notifications.</p>{% endfor %}
+</section>
+{% endblock %}

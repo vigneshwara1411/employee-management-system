@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ role }} Dashboard</h1>
+<nav class="admin-menu" aria-label="HR management">
+  <div class="admin-menu-title">HR Management</div>
+  <a href="#employees">Employee directory</a>
+  <a href="#attendance">Attendance</a>
+  <a href="#recruitment">Recruitment</a>
+  <a href="#leave">Leave and holidays</a>
+  {% if role != 'Manager' %}<a href="#salary">Salary</a>{% endif %}
+  <a href="#performance">Performance</a>
+  <a href="#analytics">Reports and analytics</a>
+  {% if role != 'Manager' %}<a href="#departments">Departments</a>{% endif %}
+  <a href="#access">User and role management</a>
+  {% if role != 'Manager' %}<a href="#settings">Settings and notifications</a>{% endif %}
+</nav>
+
+<section class="box" id="employees">
+  <h2>Employee directory</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th>Name</th><th>Role</th><th>Position</th><th>Department</th></tr></thead>
+      <tbody>
+        {% for employee in employees %}
+        <tr>
+          <td>{{ employee.name }}<br><small>{{ employee.email }}</small></td>
+          <td>{{ employee.role|title }}</td>
+          <td>{{ employee.position or '—' }}</td>
+          <td>{{ employee.department_name or 'Unassigned' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No employees in this department.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="box" id="attendance">
+  <h2>Attendance Management</h2>
+  <p>View daily attendance and check-in / check-out records; correct records with a note.</p>
+  <h3>Absent today</h3>
+  <ul>{% for employee in absent %}
+    <li>{{ employee.name }}{% if employee.position %} — {{ employee.position }}{% endif %}</li>
+  {% else %}<li>No absent employees today.</li>{% endfor %}</ul>
+  <div class="table">
+    <table>
+      <thead><tr><th>Employee</th><th>Date</th><th>Check-in</th><th>Check-out</th><th>Correction</th></tr></thead>
+      <tbody>
+        {% for record in attendance %}
+        <tr>
+          <td>{{ record.name }}</td><td>{{ record.work_date }}</td>
+          <td>{{ record.check_in or 'Absent' }}</td><td>{{ record.check_out or '—' }}</td>
+          <td>
+            <form method="post" action="{{ url_for('correct_attendance', attendance_id=record.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <label>In <input type="time" name="check_in" value="{{ record.check_in or '' }}"></label>
+              <label>Out <input type="time" name="check_out" value="{{ record.check_out or '' }}"></label>
+              <label>Note <input name="correction_note" maxlength="300" required></label>
+              <button type="submit">Save correction</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No attendance records yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="box" id="recruitment">
+  <h2>Recruitment Management</h2>
+  {% if role != 'Manager' %}
+  <h3>Post a new job</h3>
+  <form method="post" action="{{ url_for('create_job') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Job title <input name="title" maxlength="120" required></label>
+    <label>Department
+      <select name="department_id"><option value="">Unassigned</option>
+        {% for department in departments %}<option value="{{ department.id }}">{{ department.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Description <textarea name="description" maxlength="3000" required></textarea></label>
+    <button type="submit">Post job</button>
+  </form>
+  <p>Candidate application page: <a href="{{ url_for('jobs_page') }}">Open jobs</a></p>
+  {% for job in jobs %}
+  <article class="employee-profile">
+    <h3>{{ job.title }} — {{ job.status|title }}</h3>
+    <p>{{ job.department_name or 'Unassigned' }} · {{ job.description }}</p>
+    <form method="post" action="{{ url_for('set_job_status', job_id=job.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Status <select name="status"><option value="open">Open</option><option value="closed">Closed</option></select></label>
+      <button type="submit">Update job</button>
+    </form>
+  </article>
+  {% endfor %}
+  <h3>Applications and interviews</h3>
+  {% for application in applications %}
+  <article class="employee-profile">
+    <strong>{{ application.candidate_name }}</strong> · {{ application.candidate_email }}
+    <p>{{ application.job_title }} · {{ application.status|title }} · {{ application.message }}</p>
+    <form method="post" action="{{ url_for('set_application_status', application_id=application.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Application status
+        <select name="status">
+          {% for status in ('shortlisted', 'rejected', 'hired') %}
+          <option value="{{ status }}" {{ 'selected' if application.status == status }}>{{ status|title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Save status</button>
+    </form>
+    <form method="post" action="{{ url_for('schedule_interview', application_id=application.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Interview date/time <input type="datetime-local" name="scheduled_at" required></label>
+      <label>Notes <input name="notes" maxlength="500"></label>
+      <button type="submit">Schedule interview</button>
+    </form>
+  </article>
+  {% else %}<p>No applications yet.</p>{% endfor %}
+  {% for interview in interviews %}
+  <p>Interview: {{ interview.candidate_name }} — {{ interview.job_title }} — {{ interview.scheduled_at }}</p>
+  {% endfor %}
+  {% else %}
+  <p>Recruitment data is managed by HR.</p>
+  {% endif %}
+</section>
+
+<section class="box" id="leave">
+  <h2>Leave Management</h2>
+  <p>Leave balances are deducted by working days (weekends and company holidays are excluded).</p>
+  <h3>Leave requests</h3>
+  {% for leave in leaves %}
+  <article class="employee-profile">
+    <strong>{{ leave.name }}</strong> · {{ leave.start_date }} to {{ leave.end_date }} · {{ leave.status|title }}
+    <p>{{ leave.reason }}{% if leave.decision_note %}<br>{{ leave.decision_note }}{% endif %}</p>
+    {% if leave.status == 'pending' %}
+    <form method="post" action="{{ url_for('decide_leave', leave_id=leave.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Decision note <input name="decision_note" maxlength="300"></label>
+      <button name="decision" value="approved" type="submit">Approve</button>
+      <button class="danger" name="decision" value="rejected" type="submit">Reject</button>
+    </form>
+    {% endif %}
+  </article>
+  {% else %}<p>No leave requests.</p>{% endfor %}
+  <h3>Set employee leave balance</h3>
+  <form method="post" action="{{ url_for('set_leave_balance') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Employee <select name="user_id" required>
+      {% for employee in employees %}<option value="{{ employee.id }}">{{ employee.name }}</option>{% endfor %}
+    </select></label>
+    <label>Year <input type="number" name="leave_year" min="2000" max="2100" value="{{ now_year }}" required></label>
+    <label>Available days <input type="number" name="available_days" min="0" max="366" step="0.5" required></label>
+    <button type="submit">Save leave balance</button>
+  </form>
+  {% if role != 'Manager' %}
+  <h3>Company holidays</h3>
+  <form method="post" action="{{ url_for('add_holiday') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Date <input type="date" name="holiday_date" required></label>
+    <label>Name <input name="name" maxlength="100" required></label>
+    <button type="submit">Add holiday</button>
+  </form>
+  {% for holiday in holidays %}
+  <form class="row" method="post" action="{{ url_for('delete_holiday', holiday_id=holiday.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span>{{ holiday.holiday_date }} — {{ holiday.name }}</span><button class="danger" type="submit">Remove</button>
+  </form>
+  {% endfor %}
+  {% endif %}
+</section>
+
+<section class="box" id="access">
+  <h2>User &amp; Role Management</h2>
+  {% if g.user.effective_role == 'admin' %}
+  <p>Manage account roles, credentials and access from the <a href="{{ url_for('admin_page') }}#accounts">Admin account management section</a>.</p>
+  {% else %}
+  <p>HR and Manager accounts do not have permission to change user roles or security settings. Contact an Admin for access changes.</p>
+  {% endif %}
+</section>
+
+{% if role != 'Manager' %}
+<section class="box" id="salary">
+  <h2>Salary Management</h2>
+  <p>Monthly base salary + bonus − manually entered deduction. No automatic tax calculation.</p>
+  <form method="post" action="{{ url_for('save_salary') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Employee <select name="user_id" required>
+      {% for employee in employees %}<option value="{{ employee.id }}">{{ employee.name }}</option>{% endfor %}
+    </select></label>
+    <label>Pay period <input type="month" name="pay_period" required></label>
+    <label>Base salary <input type="number" name="base_salary" min="0" step="0.01" required></label>
+    <label>Bonus <input type="number" name="bonus" min="0" step="0.01" value="0" required></label>
+    <label>Manual deductions <input type="number" name="deduction" min="0" step="0.01" value="0" required></label>
+    <label>Notes <input name="notes" maxlength="500"></label>
+    <button type="submit">Save salary record</button>
+  </form>
+  <div class="table"><table>
+    <thead><tr><th>Employee</th><th>Period</th><th>Base</th><th>Bonus</th><th>Deductions</th><th>Net</th></tr></thead>
+    <tbody>{% for salary in salaries %}
+      <tr><td>{{ salary.name }}</td><td>{{ salary.pay_period }}</td>
+        <td>{{ '%.2f'|format(salary.base_cents / 100) }}</td>
+        <td>{{ '%.2f'|format(salary.bonus_cents / 100) }}</td>
+        <td>{{ '%.2f'|format(salary.deduction_cents / 100) }}</td>
+        <td>{{ '%.2f'|format((salary.base_cents + salary.bonus_cents - salary.deduction_cents) / 100) }}</td>
+      </tr>
+    {% else %}<tr><td colspan="6">No salary records.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+
+<section class="box" id="performance">
+  <h2>Performance Management</h2>
+  <form method="post" action="{{ url_for('create_performance_target') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Employee <select name="user_id" required>
+      {% for employee in employees %}<option value="{{ employee.id }}">{{ employee.name }}</option>{% endfor %}
+    </select></label>
+    <label>Target <input name="title" maxlength="120" required></label>
+    <label>Description <textarea name="description" maxlength="1000"></textarea></label>
+    <label>Due date <input type="date" name="due_date"></label>
+    <button type="submit">Create target</button>
+  </form>
+  {% for target in performance %}
+  <article class="employee-profile">
+    <strong>{{ target.name }} — {{ target.title }}</strong>
+    <p>{{ target.description }} · Due {{ target.due_date or 'not set' }} · Progress {{ target.progress }}%
+      {% if target.rating %}· Rating {{ target.rating }}/5{% endif %}</p>
+    <form method="post" action="{{ url_for('review_performance', target_id=target.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Rating <select name="rating" required>
+        {% for rating in range(1, 6) %}<option value="{{ rating }}" {{ 'selected' if target.rating == rating }}>{{ rating }}/5</option>{% endfor %}
+      </select></label>
+      <label>Review note <input name="review_note" maxlength="1000" value="{{ target.review_note }}"></label>
+      <button type="submit">Save review</button>
+    </form>
+  </article>
+  {% else %}<p>No performance targets.</p>{% endfor %}
+</section>
+
+<section class="box" id="analytics">
+  <h2>Reports &amp; Analytics</h2>
+  <ul>
+    <li>Employees in scope: {{ analytics.employees }}</li>
+    <li>Attendance records shown: {{ analytics.attendance }}</li>
+    <li>Pending leave requests: {{ analytics.pending_leaves }}</li>
+    {% if role != 'Manager' %}
+    <li>Open jobs: {{ analytics.open_jobs }}</li>
+    <li>Salary records shown: {{ analytics.payroll_records }}</li>
+    {% endif %}
+  </ul>
+</section>
+
+{% if role != 'Manager' %}
+<section class="box" id="departments">
+  <h2>Department Management</h2>
+  <form method="post" action="{{ url_for('add_department') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Department name <input name="name" maxlength="100" required></label>
+    <label>Description <textarea name="description" maxlength="500"></textarea></label>
+    <button type="submit">Create department</button>
+  </form>
+  {% for department in departments %}
+  <article class="employee-profile">
+    <form method="post" action="{{ url_for('edit_department', department_id=department.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Name <input name="name" maxlength="100" value="{{ department.name }}" required></label>
+      <label>Description <textarea name="description" maxlength="500">{{ department.description }}</textarea></label>
+      <label>Department head <select name="head_user_id">
+        <option value="">None</option>
+        {% for employee in employees %}
+        <option value="{{ employee.id }}" {{ 'selected' if department.head_user_id == employee.id }}>
+          {{ employee.name }} ({{ employee.role|title }})
+        </option>
+        {% endfor %}
+      </select></label>
+      <button type="submit">Save department</button>
+    </form>
+    <form class="below" method="post" action="{{ url_for('delete_department', department_id=department.id) }}"
+          data-confirm="Delete this department? Employees will become unassigned.">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="danger" type="submit">Delete department</button>
+    </form>
+  </article>
+  {% else %}<p>No departments created.</p>{% endfor %}
+</section>
+
+<section class="box" id="settings">
+  <h2>System Settings &amp; Notifications</h2>
+  <h3>Company details</h3>
+  {% if g.user.effective_role == 'admin' %}
+  <form method="post" action="{{ url_for('save_company_settings') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Company name <input name="company_name" maxlength="120" value="{{ company.get('company_name', '') }}" required></label>
+    <label>Company email <input type="email" name="company_email" maxlength="120" value="{{ company.get('company_email', '') }}"></label>
+    <label>Company phone <input name="company_phone" maxlength="40" value="{{ company.get('company_phone', '') }}"></label>
+    <label>Company address <textarea name="company_address" maxlength="300">{{ company.get('company_address', '') }}</textarea></label>
+    <button type="submit">Save company details</button>
+  </form>
+  {% else %}<p>{{ company.get('company_name', 'Company details not set') }}</p>{% endif %}
+  <h3>Company announcement</h3>
+  <form method="post" action="{{ url_for('create_announcement') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Title <input name="title" maxlength="120" required></label>
+    <label>Message <textarea name="body" maxlength="3000" required></textarea></label>
+    <button type="submit">Send announcement</button>
+  </form>
+  <p>SMTP delivery uses SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD and SMTP_FROM environment variables with TLS.</p>
+  {% for announcement in announcements %}
+  <article class="employee-profile"><strong>{{ announcement.title }}</strong><p>{{ announcement.body }}</p></article>
+  {% else %}<p>No announcements.</p>{% endfor %}
+</section>
+{% endif %}
+{% endblock %}
